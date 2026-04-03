@@ -1,11 +1,11 @@
 const MyConstants = {
-    DB_SERVER: 'banhang.rtgmu4t.mongodb.net', // Đã chỉnh lại khoảng trắng cho đúng cú pháp
-    DB_USER: 'thanhluanvo310',
-    DB_PASS: '1234567890',
-    DB_DATABASE: 'shoppingonline',
-    EMAIL_USER: 'thanhluanvo310@gmail.com', // Microsoft mail service
-    EMAIL_PASS: 'Kenvo1234567890',
-    JWT_SECRET: '13afae4e77dc838f752e9c23884b0aad4d96e866d7198de746790ec35b79ac777b11aa1d022e3917df17fa3adb498a1bfe0168ab1e828301098713fbee1efab3',
+    DB_SERVER: 'shoponline523.ucubgjr.mongodb.net', // Đã chỉnh lại khoảng trắng cho đúng cú pháp
+    DB_USER: 'lnhao4512',
+    DB_PASS: 'Haonho0510@',
+    DB_DATABASE: 'shophihi',
+    EMAIL_USER: 'lnhao4512@gmail.com', // Microsoft mail service
+    EMAIL_PASS: 'bqkgrzhlcughhehd',
+    JWT_SECRET: 'b88953d90316533457629e2792203f08df417f09ef6bec5aab976300d82392019a117e8aa973db5d21c389cae447ed8e66fc4f3fb2c90d4dfc3c90f20a43d8a3',
     JWT_EXPIRES: '3600000', // in milliseconds
 };
 

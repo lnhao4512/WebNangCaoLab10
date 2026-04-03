@@ -1,5 +1,6 @@
 //CLI: npm install express body-parser--save
 const express = require("express");
+const path = require("path");
 const app = express();
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
@@ -27,6 +28,18 @@ app.get("/hello", (req, res) => {
   res.json({ message: "Hello from server!" });
 });
 
+// deployment - serve static files
+// '/admin' serve the files at client-admin/build/* as static files
+app.use('/admin', express.static(path.resolve(__dirname, '../client-admin/build')));
+app.get(/\/admin\/.*/, (req, res) => {
+  res.sendFile(path.resolve(__dirname, '../client-admin/build', 'index.html'));
+});
+// '/' serve the files at client-customer/build/* as static files
+app.use('/', express.static(path.resolve(__dirname, '../client-customer/build')));
+app.get(/.*/, (req, res) => {
+  res.sendFile(path.resolve(__dirname, '../client-customer/build', 'index.html'));
+});
+
 // error handling middleware
 app.use((err, req, res, next) => {
   console.error("Server error:", err);
@@ -38,3 +51,4 @@ app.use((err, req, res, next) => {
       error: err.message,
     });
 });
+

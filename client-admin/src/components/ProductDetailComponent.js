@@ -47,7 +47,7 @@ class ProductDetail extends Component {
                             </tr>
                             <tr>
                                 <td>Category</td>
-                                <td><select onChange={(e) => { this.setState({ cmbCategory: e.target.value }) }}>{cates}</select></td>
+                                <td><select value={this.state.cmbCategory} onChange={(e) => { this.setState({ cmbCategory: e.target.value }) }}>{cates}</select></td>
                             </tr>
                             <tr>
                                 <td></td>
@@ -58,7 +58,7 @@ class ProductDetail extends Component {
                                 </td>
                             </tr>
                             <tr>
-                                <td colSpan="2"><img src={this.state.imgProduct} width="300px" height="300px" alt="" /></td>
+                                <td colSpan="2">{this.state.imgProduct ? <img src={this.state.imgProduct} width="300px" height="300px" alt="Product Preview" /> : <p>No image selected</p>}</td>
                             </tr>
                         </tbody>
                     </table>
@@ -83,11 +83,11 @@ class ProductDetail extends Component {
     // event-handlers
     btnAddClick(e) {
         e.preventDefault();
-        const name = this.state.txtName;
+        const name = this.state.txtName.trim();
         const price = parseInt(this.state.txtPrice);
         const category = this.state.cmbCategory;
         const image = this.state.imgProduct.replace(/^data:image\/[a-z]+;base64,/, ''); // remove "data:image/...;base64,"
-        if (name && price && category && image) {
+        if (name && price >= 0 && category && image) {
             const prod = { name: name, price: price, category: category, image: image };
             this.apiPostProduct(prod);
         } else {
@@ -97,11 +97,11 @@ class ProductDetail extends Component {
     btnUpdateClick(e) {
         e.preventDefault();
         const id = this.state.txtID;
-        const name = this.state.txtName;
+        const name = this.state.txtName.trim();
         const price = parseInt(this.state.txtPrice);
         const category = this.state.cmbCategory;
         const image = this.state.imgProduct.replace(/^data:image\/[a-z]+;base64,/, ''); // remove "data:image/...;base64,"
-        if (id && name && price && category && image) {
+        if (id && name && price >= 0 && category && image) {
             const prod = { id: id, name: name, price: price, category: category, image: image };
             this.apiPutProduct(prod);
         } else {
@@ -184,7 +184,12 @@ class ProductDetail extends Component {
         const config = { headers: { 'x-access-token': this.context.token } };
         axios.get('/api/admin/categories', config).then((res) => {
             const result = res.data;
-            this.setState({ categories: result });
+            let defaultCategory = this.state.cmbCategory;
+            // Set first category as default if no category selected
+            if (result.length > 0 && !defaultCategory) {
+                defaultCategory = result[0]._id;
+            }
+            this.setState({ categories: result, cmbCategory: defaultCategory });
         });
     }
 }
